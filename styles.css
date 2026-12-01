@@ -104,14 +104,16 @@ strong {
 .topbar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   width: min(100%, 1240px);
   margin: 0 auto;
   padding: 10px 24px;
 }
 
 .breadcrumb {
+  min-width: 0;
+  margin-right: auto;
+  padding-right: 8px;
   overflow: hidden;
   color: var(--text);
   font-size: 0.92rem;
@@ -657,6 +659,16 @@ p {
   font-size: 0.56rem;
 }
 
+.link-icon svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
 .experience-list {
   display: grid;
   gap: 12px;
@@ -860,8 +872,37 @@ p {
     padding-inline: 16px;
   }
 
-  .site-nav a {
+  /* Nav links move to their own scrollable row under the name and theme toggle. */
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding-block: 6px 4px;
+  }
+
+  .site-nav {
+    order: 3;
+    flex: 0 0 calc(100% + 16px);
+    gap: 2px;
+    margin-inline: -8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
     display: none;
+  }
+
+  .site-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .nav-long {
+    display: none;
+  }
+
+  .section {
+    scroll-margin-top: 92px;
   }
 
   .layout-shell {
